@@ -7,7 +7,7 @@
 variable "datadog_extension_layer_version" {
   description = "Version for the Datadog Extension Layer"
   type        = number
-  default     = 104
+  default     = 105
 }
 
 variable "datadog_dotnet_layer_version" {
@@ -31,7 +31,7 @@ variable "datadog_node_layer_version" {
 variable "datadog_python_layer_version" {
   description = "Version for the Datadog Python Layer"
   type        = number
-  default     = 130
+  default     = 131
 }
 
 variable "datadog_ruby_layer_version" {
@@ -208,6 +208,14 @@ locals {
       tracer_layer_names = {
         x86_64 = "Datadog-Python314"
         arm64  = "Datadog-Python314-ARM"
+      }
+    }
+    "python3.15" = {
+      runtime_family    = "python"
+      tracer_layer_name = "Datadog-Python315"
+      tracer_layer_names = {
+        x86_64 = "Datadog-Python315"
+        arm64  = "Datadog-Python315-ARM"
       }
     }
     "provided.al2" = {
