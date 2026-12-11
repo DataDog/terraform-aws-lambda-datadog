@@ -97,14 +97,14 @@ locals {
         AWS_LWA_LAMBDA_RUNTIME_API_PROXY = "127.0.0.1:9002"
       } : {}
     )
-    runtime = var.lwa_instrumentation ? {} : lookup(local.runtime_base_environment_variable_map, local.runtime_base, {})
+    runtime = var.lwa_instrumentation || !var.datadog_tracing_layer_enabled ? {} : lookup(local.runtime_base_environment_variable_map, local.runtime_base, {})
   }
 
-  handler = var.lwa_instrumentation ? var.handler : lookup(local.runtime_base_handler_map, local.runtime_base, var.handler)
+  handler = var.lwa_instrumentation || !var.datadog_tracing_layer_enabled ? var.handler : lookup(local.runtime_base_handler_map, local.runtime_base, var.handler)
 
   layers = {
     extension = [local.datadog_extension_layer_arn]
-    lambda    = local.datadog_lambda_layer_runtime == "" ? [] : [local.datadog_lambda_layer_arn]
+    lambda    = !var.datadog_tracing_layer_enabled || local.datadog_lambda_layer_runtime == "" ? [] : [local.datadog_lambda_layer_arn]
   }
 
   tags = {

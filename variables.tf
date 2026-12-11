@@ -44,6 +44,12 @@ variable "fips" {
   default     = false
 }
 
+variable "datadog_tracing_layer_enabled" {
+  description = "Attach the Datadog runtime tracing layer (e.g. dd-trace-java) and apply the Datadog wrapper/handler override. Set to false when tracing is done with OpenTelemetry and only the Datadog Extension layer is needed."
+  type        = bool
+  default     = true
+}
+
 variable "lwa_instrumentation" {
   description = "Enable Lambda Web Adapter instrumentation mode. When true, the handler is not overridden by the Datadog wrapper, preserving the original handler for LWA-based functions. The LWA layer is automatically added."
   type        = bool
